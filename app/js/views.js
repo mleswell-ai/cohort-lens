@@ -75,15 +75,16 @@ function noKs2Note(L){if(!L.length)return'';const miss=L.filter(s=>s.ks2==null).
   return`<div class="banner info"><span><b>${Math.round(miss*100)}% of these students have no KS2 result, so Progress 8 is ${miss>.95?'not available':'based on a minority'}.</b> Students who left Year 11 in 2025 or 2026 took no KS2 tests (cancelled in 2020 and 2021), and the DfE publishes no Progress 8 for those years. ${cat>=.5?'CAT8 and contextual value added use CAT4 instead.':'Load CAT4 scores to get CAT8 and contextual value added.'} Subject comparisons fall back to each student's own average, which needs no baseline.</span></div>`}
 
 /* ---------- views ---------- */
+const meter=(v,nat,max,lab)=>v==null||!isFinite(nat)?'':`<span class="meter" role="img" aria-label="${lab}: ${v.toFixed(1)} against national ${nat}"><i style="width:${Math.max(0,Math.min(100,v/max*100)).toFixed(1)}%"></i><u style="left:${Math.max(0,Math.min(100,nat/max*100)).toFixed(1)}%"></u></span>`;
 V.headlines=()=>{const L=cur(),d=st.drop,pd=prevDrop(),A=agg(L,d),P=pd?agg(L,pd):{};
   if(!A.n)return`<h1>No students match these filters</h1><p class="lede">Try a different school, group or data drop.</p>`;
   const base=inSchool(),dis=agg(base.filter(s=>s.dis),d),nd=agg(base.filter(s=>!s.dis),d);
   const{useRel,rows:subs}=subjRanked(L,d,pd);
   const b=band(A.p8,A.p8CI),LK=likely(L,d);
-  const tiles=[['Attainment 8',f1(A.a8),chg(A.a8,P.a8,s1)+(LK?`<span class="range">Likely final ${LK.a8[0].toFixed(1)}–${LK.a8[1].toFixed(1)}</span>`:'')+`<span class="chg note">National ${NB().a8}</span>`],
+  const tiles=[['Attainment 8',f1(A.a8),chg(A.a8,P.a8,s1)+(LK?`<span class="range">Likely final ${LK.a8[0].toFixed(1)}–${LK.a8[1].toFixed(1)}</span>`:'')+`<span class="chg note">National ${NB().a8}</span>`,meter(A.a8,parseFloat(NB().a8),90,'Attainment 8')],
     ['Progress 8',f2s(A.p8),A.p8==null?'<span class="chg note">Needs KS2 results</span>':bandTag(b)+chg(A.p8,P.p8,f2s)],
     ['CAT8 (CAT4 baseline)',f2s(A.cat8),A.cat8==null?'<span class="chg note">Needs CAT4 scores</span>':bandTag(band(A.cat8,A.cat8CI))+chg(A.cat8,P.cat8,f2s)],
-    ['Grade 5+ English & maths',f0p(A.em5),chg(A.em5,P.em5,s1,' pts')+(LK?`<span class="range">Likely final ${Math.round(LK.em5[0])}–${Math.round(LK.em5[1])}%</span>`:'')+`<span class="chg note">National ${NB().em5}%</span>`],
+    ['Grade 5+ English & maths',f0p(A.em5),chg(A.em5,P.em5,s1,' pts')+(LK?`<span class="range">Likely final ${Math.round(LK.em5[0])}–${Math.round(LK.em5[1])}%</span>`:'')+`<span class="chg note">National ${NB().em5}%</span>`,meter(A.em5,parseFloat(NB().em5),100,'Grade 5+ English and maths')],
     ['Grade 4+ English & maths',f0p(A.em4),chg(A.em4,P.em4,s1,' pts')+(LK?`<span class="range">Likely final ${Math.round(LK.em4[0])}–${Math.round(LK.em4[1])}%</span>`:'')],
     ['Grades on or above target',f0p(A.on),chg(A.on,P.on,s1,' pts')]];
   const best=subs[0],worst=subs[subs.length-1],finds=[];
@@ -94,9 +95,11 @@ V.headlines=()=>{const L=cur(),d=st.drop,pd=prevDrop(),A=agg(L,d),P=pd?agg(L,pd)
   const sw=L.filter(s=>{const p=chanceEM(s.calc[d],4);return p!=null&&p>=.25&&p<=.75}).length;
   finds.push(`${sw} students have between a 25% and 75% chance of a standard pass (4+) in English and maths: the students for whom extra support is most likely to change the result. <a href="#students" data-quick="swing4">See them</a>.`);
   if(LK)finds.push(`Likely ranges reflect the evidence that about half of teacher predictions match the final grade exactly. They use ${CH.src.charAt(0).toLowerCase()+CH.src.slice(1)}.`);
-  return vaultBanner()+aiBanner()+noKs2Note(L)+`<h1>${esc(scopeName())}: Attainment 8 ${f1(A.a8)} at ${esc(d)}</h1>
-  <p class="lede">${A.n} students, teacher-assessed grades for this data drop. Likely final ranges show where 80% of plausible outcomes fall. Progress 8 uses the DfE's revised 2024 estimates for each KS2 starting point; CAT8 uses CAT4 scores instead, as FFT Education Datalab does for cohorts without KS2 results.</p>
-  <div class="kpis">${tiles.map(t=>`<div class="kpi"><span>${t[0]}</span><b>${t[1]}</b>${t[2]}</div>`).join('')}</div>
+  return vaultBanner()+aiBanner()+noKs2Note(L)+`<section class="hero"><div class="hero-main"><p class="eyebrow">${esc(scopeName())} · ${esc(d)} · ${A.n} students</p>
+  <h1>${b?`Progress 8 is ${f2s(A.p8)}: ${b[0].toLowerCase()} once the margin of error is allowed for`:`${esc(scopeName())}: Attainment 8 ${f1(A.a8)} at ${esc(d)}`}</h1>
+  <p class="lede">Attainment 8 is ${f1(A.a8)}, which is ${s1(A.a8-NB().a8)} against the 2025/26 national average of ${NB().a8}. Grades are teacher-assessed for this data drop, so likely final ranges show where 80% of plausible outcomes fall. Progress 8 uses the DfE's revised 2024 estimates for each KS2 starting point; CAT8 uses CAT4 scores instead, as FFT Education Datalab does for cohorts without KS2 results.</p></div>
+  ${b?`<div class="hero-fig"><span>Progress 8, 95% confidence interval</span><b>${f2s(A.p8)}</b><span>${f2s(A.p8-A.p8CI)} to ${f2s(A.p8+A.p8CI)}${pd&&P.p8!=null?`, ${A.p8>=P.p8?'up':'down'} ${Math.abs(A.p8-P.p8).toFixed(2)} since ${esc(pd)}`:''}</span></div>`:''}</section>
+  <div class="kpis">${tiles.map(t=>`<div class="kpi"><span>${t[0]}</span><b>${t[1]}</b>${t[2]}${t[3]||''}</div>`).join('')}</div>
   <div class="grid2">
    <section class="panel"><h2>Subject residuals: grades above or below expectation</h2><p class="note">${useRel?'Most students have no KS2 or CAT4 baseline, so this compares each grade with the same student\'s average across their subjects.':'Average difference between each grade and the grade expected from the student\'s starting point (KS2, or CAT4 where KS2 is missing).'} Subjects with fewer than 8 entries are hidden.</p>${divBars(subs.map(s=>({name:s.name,v:s.res})),s1)}</section>
    <div><section class="panel"><h2>What stands out</h2><ul class="find">${finds.map(f=>`<li>${f}</li>`).join('')}</ul></section>

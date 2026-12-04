@@ -64,10 +64,23 @@ footer{padding:0 clamp(16px,3vw,36px) 32px;font-size:12px;color:var(--ink3);max-
 .grid2.eq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid2.wide{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
 @media(max-width:1000px){.grid2,.grid2.eq,.grid2.wide{grid-template-columns:minmax(0,1fr)}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:16px}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px}
 .kpi>span:first-child{display:block;font-size:13px;color:var(--ink2);min-height:2.6em}
-.kpi b{display:block;font:650 30px/1.15 var(--disp);letter-spacing:-.02em;margin:2px 0 6px}
+.kpi b{display:block;font:650 38px/1.1 var(--disp);letter-spacing:-.02em;margin:2px 0 6px}
 .kpi .tag{margin-bottom:4px}
+.meter{display:block;position:relative;height:8px;margin:8px 0 4px;background:var(--line);border-radius:4px}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--pos);border-radius:4px}
+.meter u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);text-decoration:none}
+.hero{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.5vw,30px);margin-bottom:16px}
+.hero-main{flex:1 1 420px}
+.hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;font-weight:700;margin:6px 0 10px}
+.hero .lede{margin:0;font-size:15px}
+.eyebrow{margin:0;font-size:13px;font-weight:600;color:var(--ink2)}
+.hero-fig{flex:0 1 280px;background:var(--brand);color:#fff;border-radius:12px;padding:20px 22px;display:grid;gap:4px}
+.hero-fig b{font:700 52px/1 var(--disp);letter-spacing:-.02em}
+.hero-fig span{font-size:13px;color:#c9d6f3}
+.banner.demo{background:#fff1d6;border:1px solid #e6c27a;border-left:4px solid #b4730b;color:#5c3800;justify-content:flex-start;gap:6px 14px;line-height:1.45}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .banner.demo{background:#3a2b0e;border-color:#7a5a1d;color:#f6dfae}}
 .chg{display:block;font-size:12.5px;font-weight:600;line-height:1.35;margin-top:2px}.chg.note{font-weight:400}
 .range{display:block;font-size:12.5px;color:var(--ink);margin-top:3px}
 .up{color:var(--pos)}.down{color:var(--neg)}
@@ -729,15 +742,16 @@ function noKs2Note(L){if(!L.length)return'';const miss=L.filter(s=>s.ks2==null).
   return`<div class="banner info"><span><b>${Math.round(miss*100)}% of these students have no KS2 result, so Progress 8 is ${miss>.95?'not available':'based on a minority'}.</b> Students who left Year 11 in 2025 or 2026 took no KS2 tests (cancelled in 2020 and 2021), and the DfE publishes no Progress 8 for those years. ${cat>=.5?'CAT8 and contextual value added use CAT4 instead.':'Load CAT4 scores to get CAT8 and contextual value added.'} Subject comparisons fall back to each student's own average, which needs no baseline.</span></div>`}
 
 /* ---------- views ---------- */
+const meter=(v,nat,max,lab)=>v==null||!isFinite(nat)?'':`<span class="meter" role="img" aria-label="${lab}: ${v.toFixed(1)} against national ${nat}"><i style="width:${Math.max(0,Math.min(100,v/max*100)).toFixed(1)}%"></i><u style="left:${Math.max(0,Math.min(100,nat/max*100)).toFixed(1)}%"></u></span>`;
 V.headlines=()=>{const L=cur(),d=st.drop,pd=prevDrop(),A=agg(L,d),P=pd?agg(L,pd):{};
   if(!A.n)return`<h1>No students match these filters</h1><p class="lede">Try a different school, group or data drop.</p>`;
   const base=inSchool(),dis=agg(base.filter(s=>s.dis),d),nd=agg(base.filter(s=>!s.dis),d);
   const{useRel,rows:subs}=subjRanked(L,d,pd);
   const b=band(A.p8,A.p8CI),LK=likely(L,d);
-  const tiles=[['Attainment 8',f1(A.a8),chg(A.a8,P.a8,s1)+(LK?`<span class="range">Likely final ${LK.a8[0].toFixed(1)}–${LK.a8[1].toFixed(1)}</span>`:'')+`<span class="chg note">National ${NB().a8}</span>`],
+  const tiles=[['Attainment 8',f1(A.a8),chg(A.a8,P.a8,s1)+(LK?`<span class="range">Likely final ${LK.a8[0].toFixed(1)}–${LK.a8[1].toFixed(1)}</span>`:'')+`<span class="chg note">National ${NB().a8}</span>`,meter(A.a8,parseFloat(NB().a8),90,'Attainment 8')],
     ['Progress 8',f2s(A.p8),A.p8==null?'<span class="chg note">Needs KS2 results</span>':bandTag(b)+chg(A.p8,P.p8,f2s)],
     ['CAT8 (CAT4 baseline)',f2s(A.cat8),A.cat8==null?'<span class="chg note">Needs CAT4 scores</span>':bandTag(band(A.cat8,A.cat8CI))+chg(A.cat8,P.cat8,f2s)],
-    ['Grade 5+ English & maths',f0p(A.em5),chg(A.em5,P.em5,s1,' pts')+(LK?`<span class="range">Likely final ${Math.round(LK.em5[0])}–${Math.round(LK.em5[1])}%</span>`:'')+`<span class="chg note">National ${NB().em5}%</span>`],
+    ['Grade 5+ English & maths',f0p(A.em5),chg(A.em5,P.em5,s1,' pts')+(LK?`<span class="range">Likely final ${Math.round(LK.em5[0])}–${Math.round(LK.em5[1])}%</span>`:'')+`<span class="chg note">National ${NB().em5}%</span>`,meter(A.em5,parseFloat(NB().em5),100,'Grade 5+ English and maths')],
     ['Grade 4+ English & maths',f0p(A.em4),chg(A.em4,P.em4,s1,' pts')+(LK?`<span class="range">Likely final ${Math.round(LK.em4[0])}–${Math.round(LK.em4[1])}%</span>`:'')],
     ['Grades on or above target',f0p(A.on),chg(A.on,P.on,s1,' pts')]];
   const best=subs[0],worst=subs[subs.length-1],finds=[];
@@ -748,9 +762,11 @@ V.headlines=()=>{const L=cur(),d=st.drop,pd=prevDrop(),A=agg(L,d),P=pd?agg(L,pd)
   const sw=L.filter(s=>{const p=chanceEM(s.calc[d],4);return p!=null&&p>=.25&&p<=.75}).length;
   finds.push(`${sw} students have between a 25% and 75% chance of a standard pass (4+) in English and maths: the students for whom extra support is most likely to change the result. <a href="#students" data-quick="swing4">See them</a>.`);
   if(LK)finds.push(`Likely ranges reflect the evidence that about half of teacher predictions match the final grade exactly. They use ${CH.src.charAt(0).toLowerCase()+CH.src.slice(1)}.`);
-  return vaultBanner()+aiBanner()+noKs2Note(L)+`<h1>${esc(scopeName())}: Attainment 8 ${f1(A.a8)} at ${esc(d)}</h1>
-  <p class="lede">${A.n} students, teacher-assessed grades for this data drop. Likely final ranges show where 80% of plausible outcomes fall. Progress 8 uses the DfE's revised 2024 estimates for each KS2 starting point; CAT8 uses CAT4 scores instead, as FFT Education Datalab does for cohorts without KS2 results.</p>
-  <div class="kpis">${tiles.map(t=>`<div class="kpi"><span>${t[0]}</span><b>${t[1]}</b>${t[2]}</div>`).join('')}</div>
+  return vaultBanner()+aiBanner()+noKs2Note(L)+`<section class="hero"><div class="hero-main"><p class="eyebrow">${esc(scopeName())} · ${esc(d)} · ${A.n} students</p>
+  <h1>${b?`Progress 8 is ${f2s(A.p8)}: ${b[0].toLowerCase()} once the margin of error is allowed for`:`${esc(scopeName())}: Attainment 8 ${f1(A.a8)} at ${esc(d)}`}</h1>
+  <p class="lede">Attainment 8 is ${f1(A.a8)}, which is ${s1(A.a8-NB().a8)} against the 2025/26 national average of ${NB().a8}. Grades are teacher-assessed for this data drop, so likely final ranges show where 80% of plausible outcomes fall. Progress 8 uses the DfE's revised 2024 estimates for each KS2 starting point; CAT8 uses CAT4 scores instead, as FFT Education Datalab does for cohorts without KS2 results.</p></div>
+  ${b?`<div class="hero-fig"><span>Progress 8, 95% confidence interval</span><b>${f2s(A.p8)}</b><span>${f2s(A.p8-A.p8CI)} to ${f2s(A.p8+A.p8CI)}${pd&&P.p8!=null?`, ${A.p8>=P.p8?'up':'down'} ${Math.abs(A.p8-P.p8).toFixed(2)} since ${esc(pd)}`:''}</span></div>`:''}</section>
+  <div class="kpis">${tiles.map(t=>`<div class="kpi"><span>${t[0]}</span><b>${t[1]}</b>${t[2]}${t[3]||''}</div>`).join('')}</div>
   <div class="grid2">
    <section class="panel"><h2>Subject residuals: grades above or below expectation</h2><p class="note">${useRel?'Most students have no KS2 or CAT4 baseline, so this compares each grade with the same student\'s average across their subjects.':'Average difference between each grade and the grade expected from the student\'s starting point (KS2, or CAT4 where KS2 is missing).'} Subjects with fewer than 8 entries are hidden.</p>${divBars(subs.map(s=>({name:s.name,v:s.res})),s1)}</section>
    <div><section class="panel"><h2>What stands out</h2><ul class="find">${finds.map(f=>`<li>${f}</li>`).join('')}</ul></section>
@@ -1837,7 +1853,7 @@ function render(){const v=(location.hash.slice(1)||'headlines');const view=V[v]?
   $$('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+view));
   renderStatus();
   if(!D.students.length&&!['data','privacy','ask','compare'].includes(view)){$('#view').innerHTML='<div class="empty"><h1>No data loaded</h1><p class="lede">Load your files in <a href="#data">Your data</a>, or reload the page to bring back the sample data.</p></div>';return}
-  fillFilters();$('#view').innerHTML=V[view]();V[view].after?.();
+  fillFilters();$('#view').innerHTML=(D.source==='demo'?'<div class="banner demo" role="note"><b>Demonstration data only.</b><span>Every school, pupil and figure here is invented. The schools are Fictional School A to D and pupils appear as codes (such as S0001), never as names. No real schools, trusts or pupils are used.</span></div>':'')+V[view]();V[view].after?.();
   $$('[data-quick]').forEach(a=>a.onclick=()=>{st.quick=a.dataset.quick});
   $$('.scroll').forEach(e=>{if(e.scrollWidth>e.clientWidth+1){e.tabIndex=0;e.setAttribute('role','region');e.setAttribute('aria-label','Scrollable table')}});
   document.title=($('#view h1')?.textContent||'Cohort Lens').slice(0,60)+' · Cohort Lens'}

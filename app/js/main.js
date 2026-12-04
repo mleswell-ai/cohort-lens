@@ -6,7 +6,7 @@ function render(){const v=(location.hash.slice(1)||'headlines');const view=V[v]?
   $$('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+view));
   renderStatus();
   if(!D.students.length&&!['data','privacy','ask','compare'].includes(view)){$('#view').innerHTML='<div class="empty"><h1>No data loaded</h1><p class="lede">Load your files in <a href="#data">Your data</a>, or reload the page to bring back the sample data.</p></div>';return}
-  fillFilters();$('#view').innerHTML=V[view]();V[view].after?.();
+  fillFilters();$('#view').innerHTML=(D.source==='demo'?'<div class="banner demo" role="note"><b>Demonstration data only.</b><span>Every school, pupil and figure here is invented. The schools are Fictional School A to D and pupils appear as codes (such as S0001), never as names. No real schools, trusts or pupils are used.</span></div>':'')+V[view]();V[view].after?.();
   $$('[data-quick]').forEach(a=>a.onclick=()=>{st.quick=a.dataset.quick});
   $$('.scroll').forEach(e=>{if(e.scrollWidth>e.clientWidth+1){e.tabIndex=0;e.setAttribute('role','region');e.setAttribute('aria-label','Scrollable table')}});
   document.title=($('#view h1')?.textContent||'Cohort Lens').slice(0,60)+' · Cohort Lens'}
