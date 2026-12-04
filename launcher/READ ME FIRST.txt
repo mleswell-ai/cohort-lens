@@ -1,0 +1,40 @@
+COHORT LENS — KS4 assessment analytics that runs on your own computer
+======================================================================
+
+TO START
+  Windows:  double-click  "Start Cohort Lens (Windows)"
+  Mac:      double-click  "Start Cohort Lens (Mac)"   (first time: right-click > Open)
+  Linux:    run  ./start-cohort-lens.sh
+
+  Cohort Lens opens in your browser. Keep the small window open while you work; close it to stop.
+
+THE FIRST TIME
+  The launcher offers to install local AI. Say yes and it will:
+    1. install the free Ollama app (about 1.5 GB)
+    2. download an AI model, Llama 3.2 3B (about 2 GB)
+  This happens once. Next time Cohort Lens starts in a few seconds, with AI ready.
+  Say no and Cohort Lens works fully without AI; summaries are written by built-in rules.
+
+  Windows may say "Windows protected your PC" because the file came from the internet:
+  click "More info", then "Run anyway". On a school laptop, IT may need to approve the install.
+
+WHAT THE AI IS USED FOR
+  Rewriting summaries for governors, helping read unusual spreadsheets on import, and
+  "Ask your data", where you ask questions in plain English about the figures on screen.
+
+PRIVACY
+  * Your files are read by the browser on this computer. Nothing is uploaded.
+  * The AI model runs on this computer. Cohort Lens can only talk to this computer;
+    internet addresses are blocked by the app and by the page's security policy.
+  * Only summary figures and column headings are given to the model, never names or student
+    records, and any message containing a loaded student's name or ID is blocked.
+  * Complete a data protection impact assessment with your DPO before using real pupil data.
+
+CHOOSING A DIFFERENT MODEL
+  In Cohort Lens, open "Privacy & local AI" and click Download next to another model.
+  Larger models write better but need 16 GB of memory.
+  Or set the environment variable COHORT_LENS_MODEL before starting (e.g. llama3.1:8b).
+
+TO REMOVE
+  Uninstall Ollama like any other app (Windows: Settings > Apps; Mac: drag Ollama to the Bin).
+  Delete this folder. Cohort Lens keeps no data after the browser tab is closed.

@@ -1,0 +1,4 @@
+tools/dfe-data/
+__pycache__/
+.DS_Store
+*.log

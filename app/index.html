@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cohort Lens analytics</title>
+<link rel="stylesheet" href="app.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <a class="brand" href="#headlines"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#fff"/><path d="M7 19V14M12 19V9M17 19V12M22 19V7" stroke="#0b1f4b" stroke-width="2.6" stroke-linecap="round"/></svg><span>Cohort Lens<small>KS4 assessment analytics</small></span></a>
+  <nav class="nav" id="tabs" aria-label="Sections"><div><p>Overview</p><a href="#headlines"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h12M4 10V7M8 10V3M12 10V5"/></svg>Headlines</a><a href="#context"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M8 2v12"/><circle cx="8" cy="8" r="2.5"/></svg>Progress &amp; context</a><a href="#trends"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13.5h12"/><path d="M3 11l3-3 2.5 2L13 4.5"/><path d="M3 4v3M6 3v2"/></svg>Long-term trends</a><a href="#inspect"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5l5.5 2v4c0 3.4-2.4 5.9-5.5 7-3.1-1.1-5.5-3.6-5.5-7v-4z"/><path d="M5.5 8l1.8 1.8L10.8 6"/></svg>Inspection evidence</a></div><div><p>Analysis</p><a href="#subjects"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2.5h7l3 3v8H3z"/><path d="M5.5 8h5M5.5 10.5h5"/></svg>Subjects &amp; classes</a><a href="#natsub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3V8H2zM6.5 12h3V4h-3zM11 12h3V6h-3z"/><path d="M1.5 6.5h13" stroke-dasharray="1.5 1.5"/></svg>Subjects vs national</a><a href="#groups"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="6" r="2"/><circle cx="11" cy="6" r="2"/><path d="M2 13c.5-2 2-3 3.5-3s3 1 3.5 3M8 13c.4-1.6 1.6-3 3-3s2.6 1.4 3 3"/></svg>Groups &amp; gaps</a><a href="#tracker"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l4-4 3 2 5-6"/></svg>Over time</a><a href="#students"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 14c.7-2.6 2.7-4 5-4s4.3 1.4 5 4"/></svg>Students</a><a href="#checks"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2" width="11" height="12.5" rx="1.5"/><path d="M5 6h6M5 9h6M5 12h3"/></svg>Entries &amp; data checks</a><a href="#trust"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13.5h12M3.5 13V7l4.5-3 4.5 3v6M6.5 13v-3h3v3"/></svg>Trust comparison</a></div><div><p>Evaluation</p><a href="#results"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h6v3a3 3 0 0 1-6 0z"/><path d="M8 8.5V11M5.5 13.5h5M8 11l-2 2.5M8 11l2 2.5"/></svg>Results day</a><a href="#accuracy"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="2"/></svg>Prediction accuracy</a><a href="#targets"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14l5-5M10.5 2.5v3h3"/><path d="M13.5 2.5L8 8"/><circle cx="8" cy="8" r="5.5"/></svg>Target setting</a><a href="#whatif"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13l4-4 3 3 5-6"/><path d="M10 6h4v4"/></svg>What if?</a><a href="#impact"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13V8M8 13V5M13 13V2"/><path d="M2 13.5h12"/></svg>Interventions</a></div><div><p>Output</p><a href="#reports"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.5h5.5l3 3v10H4z"/><path d="M6 8h5M6 10.5h5M6 5.5h2"/></svg>Reports</a><a href="#ask"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>Ask your data</a></div><div><p>Set-up</p><a href="#data"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 7l3 3 3-3"/><path d="M2.5 11v2.5h11V11"/></svg>Your data &amp; methods</a><a href="#privacy"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4-2.8-1.1-5-3.4-5-6.4v-4z"/></svg>Privacy &amp; local AI</a><a href="#compare"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v12M3 5h10"/><path d="M3 5l-1.5 4h3zM13 5l-1.5 4h3z"/></svg>How it compares</a></div></nav>
+  <div class="foot">Runs entirely on this device. No pupil data is uploaded.<br><span id="ver"></span></div>
+</aside>
+<div>
+  <div class="ctx" role="region" aria-label="Scope">
+    <label>School <select id="fSchool"></select></label>
+    <label>Cohort <select id="fYear"></select></label>
+    <label>Data drop <select id="fDrop"></select></label>
+    <label>Student group <select id="fGroup"></select></label>
+    <div class="status" id="status"></div>
+  </div>
+  <main id="view" aria-live="polite"></main>
+  <footer>Progress 8 uses the DfE's revised 2024 Attainment 8 estimates; CAT8 and CVA are benchmarked against the loaded data. National figures: DfE KS4 performance for each cohort's year (latest 2025/26, provisional) and DfE KS2–KS4 subject transition matrices (2023/24). Calculated on this device; nothing is sent anywhere.</footer>
+</div>
+</div>
+<aside class="drawer" id="drawer" aria-label="Student detail"></aside>
+
+<script src="js/national.js"></script>
+<script src="js/core.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/import.js"></script>
+<script src="js/views.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/targets.js"></script>
+<script src="js/checks.js"></script>
+<script src="js/trends.js"></script>
+<script src="js/compare.js"></script>
+<script src="js/vault.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
