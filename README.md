@@ -2,6 +2,23 @@
 
 A free, browser-only analytics tool that turns GCSE (Key Stage 4) assessment data into progress measures, group gaps and reports. It runs on your own computer: nothing is uploaded, and every figure can be traced to a published method.
 
+![Headlines view with the finding first, key measures and subject residuals, on synthetic data](docs/screenshots/01-headlines.png)
+
+*All screenshots use the built-in synthetic sample data: four fictional schools (Fictional School A to D), pupils shown only as codes. Regenerate them with `python3 tools/take_screenshots.py`.*
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/02-headlines-dark.png" alt="Headlines view in dark mode"><br><sub>Dark mode follows the system setting.</sub></td>
+<td width="50%"><img src="docs/screenshots/03-subjects.png" alt="Subjects and classes view"><br><sub>Subjects and classes, with grades against expectation.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/04-groups-and-gaps.png" alt="Groups and gaps view"><br><sub>Groups and gaps, compared with national figures.</sub></td>
+<td width="50%"><img src="docs/screenshots/05-students.png" alt="Student list showing student codes only"><br><sub>Student lists use codes only. No names appear in the sample data.</sub></td>
+</tr>
+</table>
+
+<img src="docs/screenshots/06-phone.png" alt="Headlines view at phone width" width="260">
+
 ## Problem
 
 Schools and academy trusts in England pay for subscription analytics tools to answer the same recurring questions after each assessment point: how are pupils doing against national benchmarks, which groups are falling behind, and are interventions working. Those tools hold pupil data on someone else's servers, which adds a data protection burden for every school that uses them.
