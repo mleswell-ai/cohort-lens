@@ -18,7 +18,7 @@ A single-page app (plain HTML, CSS and JavaScript, no framework, no server) that
 - saves work as an AES-256-GCM encrypted file, on the device only
 - optionally rewrites summaries with a small language model running on the same computer, with a guard that blocks any prompt containing a pupil's name or ID
 
-It loads with four **fictional** schools and about 2,500 synthetic pupils so every page has something to show. The sample data is produced by a seeded generator (`app/js/demo.js`), with invented school names and randomly combined first names and surnames. No real pupil or school data is in this repository.
+It loads with four **fictional** schools (Fictional School A to D) and about 2,500 synthetic pupils so every page has something to show. The sample data is produced by a seeded generator (`app/js/demo.js`). Pupils appear only as codes (for example S0001), never as names, and no real school, trust or pupil is named anywhere. No real pupil or school data is in this repository.
 
 ## How it fits a change programme
 

@@ -407,15 +407,13 @@ const V={};
 
 </script>
 <script>
-/* Cohort Lens — sample data generator (seeded, fictional). Four schools, four cohorts (three that have left with results,
+/* Cohort Lens — sample data generator (seeded, fictional). Four fictional schools (Fictional School A to D), pupils identified by code only (no names), four cohorts (three that have left with results,
    plus the current Year 11 with four data drops), KS2, CAT4, attendance and two interventions (one with a built-in effect, one without),
    so every report, including the long-term trends, has something to show. Like the real cohorts, those leaving in 2025 and 2026 have no KS2 results. */
 function demo(){
   const rnd=rng(20261130),gs=()=>gauss(rnd),pick=a=>a[Math.floor(rnd()*a.length)];
-  const FN=['Amelia','Oliver','Isla','Noah','Ava','Leo','Mia','Arthur','Freya','Harry','Grace','Oscar','Lily','Jack','Sophie','Theo','Evie','Alfie','Ruby','Charlie','Zara','Mohammed','Poppy','Ethan','Chloe','Kai','Maya','Reuben','Ella','Toby','Aisha','Finley','Hannah','Jacob','Layla','Dylan','Erin','Kacper','Nia','Sam'];
-  const LN=['Smith','Jones','Taylor','Brown','Williams','Wilson','Davies','Evans','Thomas','Roberts','Walker','Wright','Khan','Patel','Hughes','Green','Hall','Wood','Clarke','Turner','Hill','Cooper','Ward','Morris','Moore','King','Baker','Harris','Lewis','Young','Allen','Mitchell','Nowak','Carter','Price','Bennett','Shaw','Ellis','Fox','Reid'];
   // [name, cohort size, school effect, disadvantaged share, KS2 intake shift, effect change per year (trend)]
-  const schools=[['Saltmarsh Academy',180,.22,.16,2,.04],['Northgate School',150,-.05,.4,-2,.09],['Kingsferry Academy',165,.05,.26,0,-.02],['Linden Vale Academy',140,-.2,.46,-3,-.06]];
+  const schools=[['Fictional School A',180,.22,.16,2,.04],['Fictional School B',150,-.05,.4,-2,.09],['Fictional School C',165,.05,.26,0,-.02],['Fictional School D',140,-.2,.46,-3,-.06]];
   const cl=curLeavers();
   // cohorts: three that have left (mock + results) and the current Year 11 (four teacher-assessed drops)
   const past=y=>['Y11 mock '+y,'Results '+y];
@@ -434,7 +432,8 @@ function demo(){
         const cat=rnd()<.08?null:{...bat,mean:Math.round((bat.v+bat.q+bat.n+bat.s)/4)};
         const att=Math.round(clamp(96-(dis?2.5:0)-(send!=='N'?1.5:0)+gs()*2.5-(rnd()<.12?4+rnd()*14:0),55,100)*10)/10;
         const ability=.65*k2+.35*(104+(cm-100)*.42);
-        const s={id:'S'+String(id++).padStart(4,'0'),name:pick(FN)+' '+pick(LN),school:sch,year,form:'11'+'ABCDEF'[Math.floor(rnd()*6)],gender:rnd()<.5?'F':'M',dis,send,eal:rnd()<.1,ks2:!noKs2(year)&&rnd()>=.04?k2:null,cat,att,intv:[],targets:{},grades:{},cls:{},_k:ability,_u:gs()*.6+(rnd()<.1?.3:0)+(att-95)*.045};
+        rnd();rnd(); /* two draws kept (formerly a random name) so every figure stays identical */
+        const sid='S'+String(id++).padStart(4,'0'),s={id:sid,name:'Student '+sid,school:sch,year,form:'11'+'ABCDEF'[Math.floor(rnd()*6)],gender:rnd()<.5?'F':'M',dis,send,eal:rnd()<.1,ks2:!noKs2(year)&&rnd()>=.04?k2:null,cat,att,intv:[],targets:{},grades:{},cls:{},_k:ability,_u:gs()*.6+(rnd()<.1?.3:0)+(att-95)*.045};
         const take=['ENL','ENT','MA','RE'];if(rnd()<.3)take.pop();
         take.push(...(ability>=107&&rnd()<.55?['BI','CH','PH']:['CS']));
         if(rnd()<(ability>=106?.6:.28))take.push(rnd()<.55?'FR':'SP');
@@ -593,7 +592,7 @@ V.data=()=>{const H=health();return`<h1>Your data and the methods</h1>
    <p class="note">${t.body.length} rows · looks like ${t.layout==='long'?'one row per student and subject':'one row per student with a column per subject'}.</p>
    <div class="inline">${!t.cols.some(c=>c.role==='drop')?`<label>Data drop name (used where a column doesn't name one)<input type="text" data-t="${ti}" data-f="drop" value="${esc(t.drop)}" placeholder="e.g. Y11 Nov mock"></label>`:''}
    ${!t.cols.some(c=>c.role==='year')?`<label>Leaving year (the summer these students sit GCSEs)<input type="text" inputmode="numeric" data-t="${ti}" data-f="year" value="${esc(t.year)}" placeholder="${curLeavers()} if blank" style="width:150px"></label>`:''}
-   ${!t.cols.some(c=>c.role==='school')?`<label>School name<input type="text" data-t="${ti}" data-f="school" value="${esc(t.school)}" placeholder="e.g. Saltmarsh Academy"></label>`:''}
+   ${!t.cols.some(c=>c.role==='school')?`<label>School name<input type="text" data-t="${ti}" data-f="school" value="${esc(t.school)}" placeholder="e.g. Fictional School A"></label>`:''}
 </div>${aiOn()?aiPanel('map'+ti,'Ask your local model to suggest roles'):''}
    <div class="scroll"><table class="map"><thead><tr><th>Column</th><th>Examples</th><th>Role</th><th>Subject</th><th>Drop</th></tr></thead><tbody>
    ${t.cols.map((c,ci)=>{const ex=[...new Set(t.body.slice(0,30).map(r=>String(r[ci]??'').trim()).filter(Boolean))].slice(0,3).join(' · ');const sg=c.role==='sgrade'||c.role==='starget';
@@ -1140,7 +1139,7 @@ V.reports=()=>{if(!RP.school||(RP.school!=='all'&&!D.schools.includes(RP.school)
    ${RP.type==='pack'?'':`<label>For<select id="rSchool"><option value="all" ${RP.school==='all'?'selected':''}>${D.schools.length>1?'All schools (trust)':esc(D.schools[0]||'')}</option>${D.schools.length>1?D.schools.map(s=>`<option ${s===RP.school?'selected':''}>${esc(s)}</option>`).join(''):''}</select></label>`}</div>
    <div class="toolbar" style="margin:0"><button class="primary" id="rDoc">Download for Word</button><button id="rPdf">Print or save as PDF</button><button id="rHtml">Download web page</button><span class="note" id="rMsg"></span></div>
    ${RP.type==='gov'?aiPanel('govAI','Rewrite the summary'):''}</section>
-  <section class="panel"><h2>Branding</h2><p class="note">Shown on every report. Kept on this device only.</p><div class="inline" style="margin:6px 0 0"><label>Organisation name<input type="text" id="bOrg" value="${esc(BRAND.org)}" placeholder="e.g. Saltmarsh Academy Trust"></label><label>Colour<input type="color" id="bCol" value="${esc(BRAND.colour)}" style="width:52px;height:38px;padding:2px;border:1px solid var(--line2);border-radius:6px;background:var(--surface)"></label></div>
+  <section class="panel"><h2>Branding</h2><p class="note">Shown on every report. Kept on this device only.</p><div class="inline" style="margin:6px 0 0"><label>Organisation name<input type="text" id="bOrg" value="${esc(BRAND.org)}" placeholder="e.g. Fictional Trust"></label><label>Colour<input type="color" id="bCol" value="${esc(BRAND.colour)}" style="width:52px;height:38px;padding:2px;border:1px solid var(--line2);border-radius:6px;background:var(--surface)"></label></div>
    <div class="inline"><label>Logo (PNG, JPG or SVG, under 300 KB)<input type="file" id="bLogo" accept="image/png,image/jpeg,image/svg+xml"></label>${BRAND.logo?'<button id="bNoLogo">Remove logo</button>':''}</div></section></div>
   <style>${REPORT_CSS(BRAND.colour)}@media print{@page{size:A4;margin:15mm 0 16mm;@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt Arial;color:#6b7280;margin-right:17mm}}}</style><div class="reportframe"><div class="report" id="rBody">${body}</div></div>`};
 V.reports.after=()=>{const d=st.drop,title=REPORTS.find(r=>r[0]===RP.type)[1]+' – '+rScope(RP.type==='pack'?'all':RP.school)+' – '+d,slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -1832,7 +1831,7 @@ V.privacy.after=()=>{const msg=$('#aiMsg');
 <script>
 /* Cohort Lens — router and start-up. Views live in V (views.js, reports.js, import.js, ai.js). Routes are plain #hash names. */
 function renderStatus(){const el=$('#status');if(!el)return;
-  const data=D.source==='demo'?'<span class="pill">Sample data · fictional</span>':D.students.length?`<span class="pill on"><i></i>${D.students.length} students loaded</span>`:'<span class="pill">No data loaded</span>';
+  const data=D.source==='demo'?'<span class="pill">Sample data · fictional schools and pupils</span>':D.students.length?`<span class="pill on"><i></i>${D.students.length} students loaded</span>`:'<span class="pill">No data loaded</span>';
   el.innerHTML=data+`<a class="pill${aiOn()?' on':''}" href="#privacy" style="text-decoration:none"><i></i>${aiOn()?'Local AI: '+esc(AI.model):'Local AI off'}</a>`}
 function render(){const v=(location.hash.slice(1)||'headlines');const view=V[v]?v:'headlines';
   $$('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+view));

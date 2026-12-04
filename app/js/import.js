@@ -133,7 +133,7 @@ V.data=()=>{const H=health();return`<h1>Your data and the methods</h1>
    <p class="note">${t.body.length} rows · looks like ${t.layout==='long'?'one row per student and subject':'one row per student with a column per subject'}.</p>
    <div class="inline">${!t.cols.some(c=>c.role==='drop')?`<label>Data drop name (used where a column doesn't name one)<input type="text" data-t="${ti}" data-f="drop" value="${esc(t.drop)}" placeholder="e.g. Y11 Nov mock"></label>`:''}
    ${!t.cols.some(c=>c.role==='year')?`<label>Leaving year (the summer these students sit GCSEs)<input type="text" inputmode="numeric" data-t="${ti}" data-f="year" value="${esc(t.year)}" placeholder="${curLeavers()} if blank" style="width:150px"></label>`:''}
-   ${!t.cols.some(c=>c.role==='school')?`<label>School name<input type="text" data-t="${ti}" data-f="school" value="${esc(t.school)}" placeholder="e.g. Saltmarsh Academy"></label>`:''}
+   ${!t.cols.some(c=>c.role==='school')?`<label>School name<input type="text" data-t="${ti}" data-f="school" value="${esc(t.school)}" placeholder="e.g. Fictional School A"></label>`:''}
 </div>${aiOn()?aiPanel('map'+ti,'Ask your local model to suggest roles'):''}
    <div class="scroll"><table class="map"><thead><tr><th>Column</th><th>Examples</th><th>Role</th><th>Subject</th><th>Drop</th></tr></thead><tbody>
    ${t.cols.map((c,ci)=>{const ex=[...new Set(t.body.slice(0,30).map(r=>String(r[ci]??'').trim()).filter(Boolean))].slice(0,3).join(' · ');const sg=c.role==='sgrade'||c.role==='starget';

@@ -1,6 +1,6 @@
 /* Cohort Lens — router and start-up. Views live in V (views.js, reports.js, import.js, ai.js). Routes are plain #hash names. */
 function renderStatus(){const el=$('#status');if(!el)return;
-  const data=D.source==='demo'?'<span class="pill">Sample data · fictional</span>':D.students.length?`<span class="pill on"><i></i>${D.students.length} students loaded</span>`:'<span class="pill">No data loaded</span>';
+  const data=D.source==='demo'?'<span class="pill">Sample data · fictional schools and pupils</span>':D.students.length?`<span class="pill on"><i></i>${D.students.length} students loaded</span>`:'<span class="pill">No data loaded</span>';
   el.innerHTML=data+`<a class="pill${aiOn()?' on':''}" href="#privacy" style="text-decoration:none"><i></i>${aiOn()?'Local AI: '+esc(AI.model):'Local AI off'}</a>`}
 function render(){const v=(location.hash.slice(1)||'headlines');const view=V[v]?v:'headlines';
   $$('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+view));

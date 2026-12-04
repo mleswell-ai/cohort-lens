@@ -1,12 +1,10 @@
-/* Cohort Lens — sample data generator (seeded, fictional). Four schools, four cohorts (three that have left with results,
+/* Cohort Lens — sample data generator (seeded, fictional). Four fictional schools (Fictional School A to D), pupils identified by code only (no names), four cohorts (three that have left with results,
    plus the current Year 11 with four data drops), KS2, CAT4, attendance and two interventions (one with a built-in effect, one without),
    so every report, including the long-term trends, has something to show. Like the real cohorts, those leaving in 2025 and 2026 have no KS2 results. */
 function demo(){
   const rnd=rng(20261130),gs=()=>gauss(rnd),pick=a=>a[Math.floor(rnd()*a.length)];
-  const FN=['Amelia','Oliver','Isla','Noah','Ava','Leo','Mia','Arthur','Freya','Harry','Grace','Oscar','Lily','Jack','Sophie','Theo','Evie','Alfie','Ruby','Charlie','Zara','Mohammed','Poppy','Ethan','Chloe','Kai','Maya','Reuben','Ella','Toby','Aisha','Finley','Hannah','Jacob','Layla','Dylan','Erin','Kacper','Nia','Sam'];
-  const LN=['Smith','Jones','Taylor','Brown','Williams','Wilson','Davies','Evans','Thomas','Roberts','Walker','Wright','Khan','Patel','Hughes','Green','Hall','Wood','Clarke','Turner','Hill','Cooper','Ward','Morris','Moore','King','Baker','Harris','Lewis','Young','Allen','Mitchell','Nowak','Carter','Price','Bennett','Shaw','Ellis','Fox','Reid'];
   // [name, cohort size, school effect, disadvantaged share, KS2 intake shift, effect change per year (trend)]
-  const schools=[['Saltmarsh Academy',180,.22,.16,2,.04],['Northgate School',150,-.05,.4,-2,.09],['Kingsferry Academy',165,.05,.26,0,-.02],['Linden Vale Academy',140,-.2,.46,-3,-.06]];
+  const schools=[['Fictional School A',180,.22,.16,2,.04],['Fictional School B',150,-.05,.4,-2,.09],['Fictional School C',165,.05,.26,0,-.02],['Fictional School D',140,-.2,.46,-3,-.06]];
   const cl=curLeavers();
   // cohorts: three that have left (mock + results) and the current Year 11 (four teacher-assessed drops)
   const past=y=>['Y11 mock '+y,'Results '+y];
@@ -25,7 +23,8 @@ function demo(){
         const cat=rnd()<.08?null:{...bat,mean:Math.round((bat.v+bat.q+bat.n+bat.s)/4)};
         const att=Math.round(clamp(96-(dis?2.5:0)-(send!=='N'?1.5:0)+gs()*2.5-(rnd()<.12?4+rnd()*14:0),55,100)*10)/10;
         const ability=.65*k2+.35*(104+(cm-100)*.42);
-        const s={id:'S'+String(id++).padStart(4,'0'),name:pick(FN)+' '+pick(LN),school:sch,year,form:'11'+'ABCDEF'[Math.floor(rnd()*6)],gender:rnd()<.5?'F':'M',dis,send,eal:rnd()<.1,ks2:!noKs2(year)&&rnd()>=.04?k2:null,cat,att,intv:[],targets:{},grades:{},cls:{},_k:ability,_u:gs()*.6+(rnd()<.1?.3:0)+(att-95)*.045};
+        rnd();rnd(); /* two draws kept (formerly a random name) so every figure stays identical */
+        const sid='S'+String(id++).padStart(4,'0'),s={id:sid,name:'Student '+sid,school:sch,year,form:'11'+'ABCDEF'[Math.floor(rnd()*6)],gender:rnd()<.5?'F':'M',dis,send,eal:rnd()<.1,ks2:!noKs2(year)&&rnd()>=.04?k2:null,cat,att,intv:[],targets:{},grades:{},cls:{},_k:ability,_u:gs()*.6+(rnd()<.1?.3:0)+(att-95)*.045};
         const take=['ENL','ENT','MA','RE'];if(rnd()<.3)take.pop();
         take.push(...(ability>=107&&rnd()<.55?['BI','CH','PH']:['CS']));
         if(rnd()<(ability>=106?.6:.28))take.push(rnd()<.55?'FR':'SP');
